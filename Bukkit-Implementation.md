@@ -1,3 +1,6 @@
+### Note:
+This implementation is valid for Bukkit and all of its variants (Spigot, Paper, custom forks... even Folia!)
+
 ### Registering Commands
 ```java
 public class MainClass extends JavaPlugin {
