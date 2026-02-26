@@ -1,0 +1,29 @@
+# MC Command Framework
+### DISCLAIMER:
+I did not make nor helped in the initial development of this project. All the credit goes to [ashtton](https://github.com/ashtton) and his [original project](https://github.com/ashtton/spigot-command-api).
+What I'll actually do is maintain this plugin updated and according to my needs, while keeping it public, as far as providing builds on my Maven repository (check below).
+To keep my Java packages ordered, I'll probably rename the packages to `me.marioogg.*` (already in process), although this message will stay here because my intention will never be skidding other ones code. If you have any kind of proposal to add a feature, open a [pull request](https://github.com/marioogg/command/pulls) or an [issue](https://github.com/marioogg/command/issues)
+### Features
+* Creates usage messages for you
+* Automatically parses parameters
+* Easily register all your commands
+* No need for commands in plugin.yml / bungee.yml
+* Makes it easier than ever to create commands
+* Automatic tab completion
+* Tab completion for your custom objects via processors
+* Supports Bukkit, Spigot, Paper, Folia, BungeeCord and Velocity
+> **NOTE:** <br>
+> It's recommended to relocate the library to avoid version conflicts with other plugins that use the framework.
+### Parsing
+**Bukkit / Spigot / Paper / Folia:**
+* **Numbers:** Integer, Long, Double, Float
+* **Players:** Player, OfflinePlayer
+* **Misc:** World, Boolean, Duration, ChatColor, GameMode
+**BungeeCord:**
+* **Numbers:** Integer, Long, Double, Float
+* **Misc:** Boolean
+**Velocity:**
+* **Numbers:** Integer, Long, Double, Float
+* **Misc:** Boolean
+You can also register custom processors for any type — see the processor examples below.
+---
