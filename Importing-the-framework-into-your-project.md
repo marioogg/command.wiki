@@ -15,6 +15,7 @@
         <groupId>me.marioogg</groupId>
         <artifactId>command</artifactId>
         <version>VERSION</version>
+        <scope>compile</scope>
     </dependency>
 </dependencies>
 ```
