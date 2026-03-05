@@ -15,6 +15,8 @@ public class MainClass {
     }
     @Subscribe
     public void onProxyInitialize(ProxyInitializeEvent event) {
+        // Firstly, the command handler's got to be initialized.
+        VelocityCommandHandler.init(this, server);
         // Recommended — scans the entire package
         VelocityCommandHandler.registerCommands("me.marioogg.plugin.commands", this, server);
         // Register a single class
