@@ -60,15 +60,25 @@ public class MyCommands {
     public void lookupCommand(CommandSource source, @Param(name = "player") String playerName) {
         source.sendMessage(Component.text("Looking up " + playerName + "...", NamedTextColor.GRAY));
     }
-    // Sub-commands work exactly the same as on Bukkit and BungeeCord.
-    // Usage: /proxy info
-    @Command(names = {"proxy info"}, permission = "myplugin.proxy.info")
-    public void proxyInfoCommand(CommandSource source) {
+    // Sub-commands via @Subcommand — define root aliases once on the class.
+    // See: https://github.com/marioogg/command/wiki/Subcommand-Groups
+}
+```
+### @Subcommand Groups
+`@Subcommand` works identically on Velocity — place it on the class and every `@Command` method inherits the root aliases automatically. See the **[Subcommand Groups](https://github.com/marioogg/command/wiki/Subcommand-Groups)** page for full details.
+
+```java
+@Subcommand(names = {"proxy", "velocity"})
+public class ProxyCommands {
+    // Registered as: /proxy info, /velocity info
+    @Command(names = {"info"}, permission = "myplugin.proxy.info")
+    public void info(CommandSource source) {
         int count = VelocityCommandHandler.getProxy().getAllPlayers().size();
         source.sendMessage(Component.text("Online players: " + count, NamedTextColor.AQUA));
     }
-    @Help(names = {"proxy"})
-    public void proxyHelp(CommandSource source) {
+    // Shown when /proxy or /velocity is run with no recognizable subcommand.
+    @Help(names = {"proxy", "velocity"})
+    public void help(CommandSource source) {
         source.sendMessage(Component.text("/proxy info — Show proxy information.", NamedTextColor.YELLOW));
     }
 }
