@@ -83,16 +83,38 @@ public class MyCommands {
     public void factionCreateCommand(Player sender, @Param(name = "name") String name) {
         sender.sendMessage(ChatColor.YELLOW + "Faction '" + name + "' created.");
     }
-    // allowComplete = false — disables tab completion for this command entirely.
-    // Usage: /secret <key>
-    @Command(names = {"secret"}, permission = "myplugin.secret", allowComplete = false)
-    public void secretCommand(CommandSender sender, @Param(name = "key") String key) {
-        sender.sendMessage("Key received.");
+    // Sub-commands via @Subcommand — define root aliases once on the class.
+    // See: https://github.com/marioogg/command/wiki/Subcommand-Groups
+}
+```
+### @Subcommand Groups
+`@Subcommand` on a class declares the root aliases once; every `@Command` method inside inherits them automatically. Changing the root name updates all subcommands at once. See the dedicated **[Subcommand Groups](https://github.com/marioogg/command/wiki/Subcommand-Groups)** page for full details and examples.
+
+```java
+@Subcommand(names = {"faction", "f"})
+public class FactionCommands {
+    // Registered as: /faction create, /f create
+    @Command(names = {"create"}, permission = "myplugin.faction.create", playerOnly = true)
+    public void create(Player sender, @Param(name = "name") String name) {
+        sender.sendMessage(ChatColor.YELLOW + "Faction '" + name + "' created.");
+    }
+    // Registered as: /faction disband, /f disband
+    @Command(names = {"disband"}, permission = "myplugin.faction.disband", playerOnly = true)
+    public void disband(Player sender) {
+        sender.sendMessage(ChatColor.RED + "Your faction has been disbanded.");
+    }
+    // Shown when /faction or /f is run with no recognizable subcommand.
+    @Help(names = {"faction", "f"})
+    public void help(CommandSender sender) {
+        sender.sendMessage(ChatColor.YELLOW + "/f create <name> — Create a faction.");
+        sender.sendMessage(ChatColor.YELLOW + "/f disband — Disband your faction.");
     }
 }
 ```
 ### @Help Example
-`@Help` catches commands whose name starts with one of the given prefixes whenever no better-matching `@Command` is found. Ideal for proxy commands like `/f` or `/faction`.
+`@Help` catches commands whose name starts with one of the given prefixes whenever no better-matching `@Command` is found. When using `@Subcommand` groups, place `@Help` in the same class and list the root aliases as its names — see the [Subcommand Groups](https://github.com/marioogg/command/wiki/Subcommand-Groups) page for a combined example.
+
+For standalone (non-grouped) commands:
 ```java
 public class FactionCommands {
     @Command(names = {"f create", "faction create"}, permission = "myplugin.faction.create", playerOnly = true)
