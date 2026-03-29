@@ -3,7 +3,7 @@
 A lightweight, annotation-driven command framework for Bukkit, BungeeCord, and Velocity.
 
 ## Getting Started
-- [Importing the framework](Importing-the-framework-into-your-project.md)
+- [Importing the framework](Importing-the-framework-into-your-project)
 - [Your first command](Your-first-command.md)
 
 ## Platforms
