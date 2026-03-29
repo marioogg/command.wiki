@@ -29,3 +29,5 @@ dependencies {
     implementation 'me.marioogg.command:command:VERSION'
 }
 ```
+> **NOTE:** <br>
+> It's recommended to relocate the library to avoid version conflicts with other plugins that use the framework.
