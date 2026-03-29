@@ -50,7 +50,8 @@ VelocityCommandHandler.setInternalErrorMessage(
 ```
 
 ## Further Reading
-- [Parameters & Flags](...)
-- [Subcommand Groups](...)
-- [Custom Processors](...)
-- [Help](...)
+- [Parameters](Parameters)
+- [Flags](Flags)
+- [Subcommand Groups](Subcommand-Groups)
+- [Custom Processors](Custom-Processors)
+- [Help](Help)

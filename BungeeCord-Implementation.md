@@ -34,7 +34,8 @@ BungeeCommandHandler.setInternalErrorMessage("Internal error occurred.");
 > Note: BungeeCord does not use `ChatColor` for coloring — use `§` codes or the `TextComponent` API directly.
 
 ## Further Reading
-- [Parameters & Flags](...)
-- [Subcommand Groups](...)
-- [Custom Processors](...)
-- [Help](...)
+- [Parameters](Parameters)
+- [Flags](Flags)
+- [Subcommand Groups](Subcommand-Groups)
+- [Custom Processors](Custom-Processors)
+- [Help](Help)
